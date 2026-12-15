@@ -44,8 +44,10 @@
 
   /* chips */
   var chipBox=list.previousElementSibling;
-  if(!chipBox||!chipBox.classList.contains('chiprow')){
-    chipBox=document.querySelector('.chiprow')||(function(){var d=document.createElement('div');d.className='chiprow';list.parentNode.insertBefore(d,list);return d;})();
+  var hasChips=function(el){return !!(el&&el.querySelector&&el.querySelector('.chip[data-filter]'));};
+  if(!hasChips(chipBox)){
+    var foundChip=document.querySelector('.chip[data-filter]');
+    chipBox=foundChip?foundChip.parentNode:(function(){var d=document.createElement('div');d.className='chiprow';list.parentNode.insertBefore(d,list);return d;})();
   }
   if(kinds.length>1){
     chipBox.innerHTML='';
