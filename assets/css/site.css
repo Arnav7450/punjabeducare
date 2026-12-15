@@ -278,3 +278,26 @@ h1 em{font-style:normal;color:var(--saff);}
 #resList{scroll-margin-top:92px}
 .row.hidden{display:none}
 [data-jump]{cursor:pointer}
+
+/* ===== Apple-inspired layer: frosted sticky nav, scroll reveals, in-page viewer ===== */
+.sticknav{position:sticky;top:0;z-index:70;backdrop-filter:saturate(1.8) blur(18px);-webkit-backdrop-filter:saturate(1.8) blur(18px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.sticknav{background:var(--bg)}}
+html{scroll-behavior:smooth}
+html.js .rv{opacity:0;transform:translateY(26px) scale(.985);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s);will-change:opacity,transform}
+html.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}html.js .rv{opacity:1;transform:none;transition:none}}
+#peViewer{position:fixed;inset:0;z-index:120;display:none}
+#peViewer.open{display:block}
+#peViewer .pback{position:absolute;inset:0;background:rgba(10,12,18,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#peViewer .pbox{position:absolute;inset:clamp(10px,3.5vw,48px);background:var(--bg);border-radius:18px;border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.35)}
+#peViewer .phead{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);flex:none}
+#peViewer .phead b{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+#peViewer .phead a{font-size:13px;font-weight:600;color:inherit;white-space:nowrap;text-decoration:none;border-bottom:1px solid currentColor}
+#peViewer .phead button{border:0;background:var(--cream,#f4f1ea);width:34px;height:34px;border-radius:10px;cursor:pointer;color:var(--mut);font-size:14px;flex:none}
+#peViewer iframe{flex:1;border:0;width:100%;background:#fff}
+@media (max-width:640px){#peViewer .pbox{inset:6px;border-radius:14px}#peViewer .phead a{display:none}}
+.mslot.sel{outline:2px solid var(--brand,#2f6bb0);outline-offset:-2px;border-radius:10px}
+.mslot .mi{margin-right:8px}
+.mslot .k{margin-left:auto;color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40%}
+.row[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+.row[aria-disabled="true"]:hover{transform:none}
