@@ -44,3 +44,6 @@
 @media(prefers-reduced-motion:reduce){
   .row,.chip,.sx-top{transition:none!important;}
 }
+/* content wrapper must never be gated by the site's scroll-reveal:
+   an 8000px-tall .split never reaches the IO's 8% threshold on short viewports */
+html.js .split.rv{opacity:1!important;transform:none!important;transition:none!important;will-change:auto}
