@@ -301,3 +301,7 @@ html.js .rv.in{opacity:1;transform:none}
 .mslot .k{margin-left:auto;color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40%}
 .row[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
 .row[aria-disabled="true"]:hover{transform:none}
+
+/* credit button */
+.foot-credit{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--cream);color:var(--ink)!important;font-size:13px;font-weight:600;text-decoration:none;transition:transform .2s ease,border-color .2s ease}
+.foot-credit:hover{transform:translateY(-2px);border-color:var(--ink)}
