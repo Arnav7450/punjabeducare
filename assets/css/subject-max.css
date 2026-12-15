@@ -26,8 +26,6 @@
 .row:hover .ic{background:var(--sx-40);color:#fff;}
 .row:hover .go{background:var(--sx);color:#fff;}
 .row.hidden{display:none;}
-.rows.sx-pre .row{opacity:0;transform:translateY(10px);}
-.rows .row.sx-in{opacity:1;transform:none;transition:opacity .45s ease,transform .45s ease;}
 
 /* progress + top */
 .sx-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--sx);z-index:90;border-radius:0 3px 3px 0;}
@@ -45,6 +43,4 @@
 }
 @media(prefers-reduced-motion:reduce){
   .row,.chip,.sx-top{transition:none!important;}
-  .rows.sx-pre .row{opacity:1;transform:none;}
-  .rows .row.sx-in{transition:none;}
 }

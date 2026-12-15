@@ -78,13 +78,6 @@
     keep.forEach(function(a){side.appendChild(a);});
   }
 
-  /* reveal */
-  if('IntersectionObserver'in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    list.classList.add('sx-pre');
-    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('sx-in');io.unobserve(en.target);}});},{threshold:.04});
-    rows.forEach(function(r,i){r.style.transitionDelay=Math.min(i,14)*24+'ms';io.observe(r);});
-  }
-
   /* progress + top */
   var bar=document.createElement('div');bar.className='sx-progress';document.body.appendChild(bar);
   var top=document.createElement('button');top.type='button';top.className='sx-top';top.setAttribute('aria-label','Back to top');
