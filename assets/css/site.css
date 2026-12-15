@@ -308,6 +308,7 @@ html.js .rv.in{opacity:1;transform:none}
 
 /* ===== Apple.com-style restyle ===== */
 body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:#fff;color:#1D1D1F;font-size:16px;}
+[data-theme="dark"] body{background:var(--cream);color:var(--ink);}
 :root{
   --ink:#14243A; --ink2:#3D4A63; --mut:#64748B;
   --saff:#2563EB; --saff2:#3B82F6; --green:#16A36A; --green2:#0E7A50;
@@ -341,7 +342,7 @@ h1{font-size:clamp(40px,6.5vw,68px);}
 @media(max-width:760px){.sec{padding:56px 0 28px;}.phero{padding:40px 0 12px;}.phero h1{font-size:32px;}h1{font-size:38px;}}
 .field input,.field textarea,.field select{background:#fff;border:1px solid rgba(0,0,0,.15);border-radius:12px;}
 .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--saff);box-shadow:0 0 0 3px rgba(255,122,26,.18);}
-[data-theme="dark"] .field input,[data-theme="dark"] .field textarea,[data-theme="dark"] .field select{background:#161617;}
+[data-theme="dark"] .field input,[data-theme="dark"] .field textarea,[data-theme="dark"] .field select{background:#161617;border-color:var(--line);color:var(--ink);}
 .ftr{background:#1D1D1F;}
 [data-theme="dark"] .ftr{background:#000;}
 .foot-credit{border-color:rgba(255,255,255,.25);background:transparent;color:#fff!important;}
