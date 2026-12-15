@@ -60,14 +60,7 @@
     var name=document.getElementById('rName').value||'not given';
     var role=document.getElementById('rRole').value||'not given';
     var msg=document.getElementById('rMsg').value.trim();
-    var body='Request '+n+'
-
-Name: '+name+'
-Class/role: '+role+'
-Page: '+location.href+'
-
-Problem:
-'+msg;
+    var NL=String.fromCharCode(10);var body='Request '+n+NL+NL+'Name: '+name+NL+'Class/role: '+role+NL+'Page: '+location.href+NL+NL+'Problem:'+NL+msg;
     document.getElementById('rNum').textContent=n;
     var done=document.getElementById('rDone');done.style.display='block';
     var note=done.querySelector('p');if(note)note.textContent='Press Send in your email app to submit it. The fix and its status will appear on the tracker page.';
