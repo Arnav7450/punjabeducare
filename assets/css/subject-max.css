@@ -44,6 +44,7 @@
 @media(prefers-reduced-motion:reduce){
   .row,.chip,.sx-top{transition:none!important;}
 }
-/* content wrapper must never be gated by the site's scroll-reveal:
-   an 8000px-tall .split never reaches the IO's 8% threshold on short viewports */
-html.js .split.rv{opacity:1!important;transform:none!important;transition:none!important;will-change:auto}
+/* subject pages: the site's scroll-reveal gates tall .rows/.split containers behind an
+   8%-visibility threshold they can never reach on short viewports, leaving PDFs invisible.
+   Content must never be gated on subject pages. */
+html.js main .rv{opacity:1!important;transform:none!important;transition:none!important;will-change:auto}
