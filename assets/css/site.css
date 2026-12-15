@@ -269,3 +269,12 @@ h1 em{font-style:normal;color:var(--saff);}
 .drawer a{display:block;padding:12px 10px;font-size:17px;font-weight:650;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);}
 .scrim{position:fixed;inset:0;background:#00000055;z-index:250;display:none;}
 .scrim.open{display:block;}
+
+/* interactive polish */
+.chip{cursor:pointer;user-select:none;transition:background .2s,color .2s,border-color .2s,transform .15s}
+.chip:active{transform:scale(.94)}
+#slotBox{transition:opacity .22s ease,transform .22s ease}
+#slotBox.fading{opacity:0;transform:translateY(8px)}
+#resList{scroll-margin-top:92px}
+.row.hidden{display:none}
+[data-jump]{cursor:pointer}
