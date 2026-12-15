@@ -39,7 +39,7 @@
       <div class="ok" style="border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--cream)">
         <b style="font-size:18px" id="rNum"></b>
         <p style="font-size:14px;color:var(--mut);margin:8px 0 0">Save this number. Track its status any time on the tracker page, and we will fix it and mark it done there.</p>
-        <a class="btn p" href="track.html" style="margin-top:12px;display:inline-block">Track your request →</a>
+        <a class="btn p" id="rTrack" href="track.html" style="margin-top:12px;display:inline-block">Track this request →</a>
       </div>
     </div>
   </div>
@@ -62,6 +62,7 @@
     var msg=document.getElementById('rMsg').value.trim();
     var NL=String.fromCharCode(10);var body='Request '+n+NL+NL+'Name: '+name+NL+'Class/role: '+role+NL+'Page: '+location.href+NL+NL+'Problem:'+NL+msg;
     document.getElementById('rNum').textContent=n;
+    var tl=document.getElementById('rTrack');if(tl)tl.setAttribute('href','track.html?id='+encodeURIComponent(n));
     var done=document.getElementById('rDone');done.style.display='block';
     var note=done.querySelector('p');if(note)note.textContent='Press Send in your email app to submit it. The fix and its status will appear on the tracker page.';
     f.style.display='none';
