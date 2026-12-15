@@ -67,7 +67,7 @@
     var note=done.querySelector('p');if(note)note.textContent='Press Send in your email app to submit it. The fix and its status will appear on the tracker page.';
     f.style.display='none';
     try{var l=JSON.parse(localStorage.getItem('pe-reqs')||'[]');l.unshift({n:n,t:msg.slice(0,60),d:new Date().toISOString().slice(0,10)});localStorage.setItem('pe-reqs',JSON.stringify(l.slice(0,20)));}catch(e){}
-    setTimeout(function(){location.href='mailto:arnavs1122007@fo.wajo.ai?subject='+encodeURIComponent('Site request '+n)+'&body='+encodeURIComponent(body);},150);
+    function mailFallback(){if(note)note.textContent='Press Send in your email app to submit it. The fix and its status will appear on the tracker page.';setTimeout(function(){location.href='mailto:arnavs1122007@fo.wajo.ai?subject='+encodeURIComponent('Site request '+n)+'&body='+encodeURIComponent(body);},150);}    if(note)note.textContent='Sending your report...';    var payload={name:name,role:role,message:body,_subject:'Site request '+n,_template:'box'};    try{fetch('https://formsubmit.co/ajax/5d576da61920ff4bf7663221fdc8b4d9',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})    .then(function(r){if(r&&r.ok){if(note)note.textContent='Request received. Its fix and status will appear on the tracker page.';}else{mailFallback();}})    .catch(function(){mailFallback();});}catch(err){mailFallback();}
   });
 })();
 </script><script src="assets/js/main.js"></script></body></html>
